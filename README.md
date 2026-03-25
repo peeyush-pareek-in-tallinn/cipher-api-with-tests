@@ -13,6 +13,7 @@ This project demonstrates clean architecture, polymorphism, and strong unit test
 
   * Adcash Cipher (Atbash-style substitution)
   * ROT13 Cipher
+  * Can be easily expanded with [New Algorithms](#-adding-a-new-cipher)
 * 🧪 Comprehensive unit tests for each cipher
 * 🧩 Extensible design for adding new algorithms easily
 * ⚡ Case-sensitive transformations with preservation of non-alphabetic characters
