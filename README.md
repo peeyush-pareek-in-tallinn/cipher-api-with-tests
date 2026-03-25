@@ -1,118 +1,202 @@
-🔐 Cipher API
+# 🔐 Cipher API with Tests
 
+A simple and extensible REST API built with Spring Boot that provides text encryption and decryption using multiple cipher algorithms.
 
+This project demonstrates clean architecture, polymorphism, and strong unit testing practices.
 
+---
 
-A Java Spring Boot API that provides encryption and decryption services using ROT13 and Adcash ciphers, complete with an automated test suite.
+## 🚀 Features
 
-Perfect for learning, experimenting, or small-scale encryption tasks.
+* 🔑 Encrypt and decrypt text via REST endpoints
+* 🔄 Supports multiple cipher algorithms:
 
-✨ Features
-Encrypt & Decrypt text using:
-ROT13 🔀
-Adcash 🔁
-Handles:
-Uppercase and lowercase letters 🅰️🅱️
-Non-alphabetic characters (numbers, symbols, spaces) 🔣
-Empty strings ⬜
-Simple HTTP API with POST requests
-Fully tested using JUnit 5 🧪
-🏗️ Project Structure
-CipherApi/
-├─ src/
-│  ├─ main/java/
-│  │  ├─ CipherApiApplication.java
-│  │  ├─ CipherController.java
-│  │  ├─ CipherRequest.java
-│  │  ├─ CipherService.java
-│  │  ├─ AdcashCipherService.java
-│  │  └─ ROT13CipherService.java
-│  └─ test/java/
-│     ├─ CipherApiApplicationTests.java
-│     ├─ AdcashCipherServiceTest.java
-│     └─ ROT13CipherServiceTest.java
-├─ .gitignore
-├─ README.md
-└─ pom.xml / build.gradle
-🚀 Getting Started
-Prerequisites
-Java 17+
-Maven or Gradle
-Spring Boot 3.x
-Clone the repository
-git clone https://github.com/your-username/cipher-api.git
-cd cipher-api
-Build & Run Tests
+  * Adcash Cipher (Atbash-style substitution)
+  * ROT13 Cipher
+* 🧪 Comprehensive unit tests for each cipher
+* 🧩 Extensible design for adding new algorithms easily
+* ⚡ Case-sensitive transformations with preservation of non-alphabetic characters
 
-Using Maven
+---
 
+## 🛠️ Tech Stack
+
+* Java
+* Spring Boot
+* JUnit 5 (Testing)
+* Maven (Build tool)
+
+---
+
+## 📁 Project Structure
+
+```
+cipher-api-with-tests/
+│
+├── controller/          # REST controllers
+├── service/             # Cipher implementations
+│   ├── CipherService.java
+│   ├── AdcashCipherService.java
+│   └── ROT13CipherService.java
+│
+├── model/               # Request/response models
+├── tests/               # Unit tests
+│
+└── pom.xml              # Maven dependencies
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/peeyush-pareek-in-tallinn/cipher-api-with-tests.git
+cd cipher-api-with-tests
+```
+
+### 2. Build the project
+
+```bash
 mvn clean install
-mvn test
+```
 
-Using Gradle
+### 3. Run the application
 
-gradle build
-gradle test
-🔗 API Endpoints
-Encrypt
+```bash
+mvn spring-boot:run
+```
 
+---
+
+## 📡 API Endpoints
+
+### 🔐 Encrypt Text
+
+```http
 POST /encrypt
-Content-Type: application/json
+```
 
-Request Body
+### 🔓 Decrypt Text
 
-{
-  "text": "Hello World!",
-  "algorithm": "rot13"
-}
-
-Response
-
-"Uryyb Jbeyq!"
-Decrypt
-
+```http
 POST /decrypt
-Content-Type: application/json
+```
 
-Request Body
+### 📥 Request Body
 
+```json
 {
-  "text": "Uryyb Jbeyq!",
-  "algorithm": "rot13"
+  "algorithm": "rot13",
+  "text": "Hello World!"
 }
+```
 
-Response
+### 📤 Example Response
 
-"Hello World!"
-📜 Supported Algorithms
-Algorithm	Description	Emoji
-ROT13	Shift letters 13 positions	🔀
-Adcash	Reverse alphabet (A ↔ Z)	🔁
-💻 Usage Examples
-ROT13CipherService rot13Service = new ROT13CipherService();
-String encrypted = rot13Service.encrypt("Hello World!"); // "Uryyb Jbeyq!"
-String decrypted = rot13Service.decrypt(encrypted);      // "Hello World!"
+```json
+Uryyb Jbeyq!
+```
 
-AdcashCipherService adcashService = new AdcashCipherService();
-String encrypted2 = adcashService.encrypt("Hello World!"); // "Svool Dliow!"
-String decrypted2 = adcashService.decrypt(encrypted2);     // "Hello World!"
-🧪 Tests
-Located in src/test/java/
-Fully automated using JUnit 5
-Covers:
-Encryption & decryption
-Empty strings
-Non-alphabetic characters
-Upper/lowercase letters
-🎉 Fun Cipher Easter Eggs
-ROT13: "Hello" → "Uryyb" 🔀
-Adcash: "Hello" → "Svool" 🔁
+---
 
-💡 Joke:
+## 🧠 Supported Algorithms
 
-ROT13 hides your message in plain sight,
-Adcash flips the alphabet upside down — because sometimes letters need a little exercise 😎
+### 1. Adcash Cipher
 
-📄 License
+* Symmetric substitution cipher (A ↔ Z, B ↔ Y, etc.)
+* Same function used for encryption and decryption
 
-MIT License — free to use, modify, and share.
+Example:
+
+```
+Hello → Svool
+```
+
+---
+
+### 2. ROT13 Cipher
+
+* Rotates each letter by 13 positions
+* Applying twice returns original text
+
+Example:
+
+```
+Hello → Uryyb
+```
+
+---
+
+## 🧪 Running Tests
+
+Run all unit tests:
+
+```bash
+mvn test
+```
+
+### ✔️ Test Coverage Includes:
+
+* Encryption ↔ Decryption consistency
+* Empty string handling
+* Non-alphabetic character preservation
+* Case sensitivity handling
+
+---
+
+## 🧩 Design Overview
+
+* Uses **Strategy Pattern** via `CipherService` interface
+* Algorithms are injected and selected dynamically using a map:
+
+  ```java
+  Map<String, CipherService>
+  ```
+* Easy to extend by adding new implementations
+
+---
+
+## ➕ Adding a New Cipher
+
+1. Implement `CipherService`
+2. Add it to the controller map:
+
+   ```java
+   cipherServiceMap = Map.of(
+       "adcash", adcash,
+       "rot13", rot13,
+       "newcipher", newCipher
+   );
+   ```
+
+---
+
+## ⚠️ Error Handling
+
+* Throws exception when unsupported algorithm is requested:
+
+  ```
+  Requested algorithm not supported!
+  ```
+
+---
+
+## 📌 Future Improvements
+
+* Add global exception handling (Spring `@ControllerAdvice`)
+* Input validation
+* Swagger/OpenAPI documentation
+* Docker support
+* Integration tests
+
+---
+
+## 👨‍💻 Author
+
+**Peeyush Pareek**
+Aspiring Backend Java Developer
+
+
+---
